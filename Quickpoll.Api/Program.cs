@@ -1,5 +1,9 @@
 using DAL;
+using BLL.Mapping;
+using BLL.Services;
+using DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 namespace Quickpoll.Api
 {
@@ -19,6 +23,30 @@ namespace Quickpoll.Api
             // רישום מסד הנתונים ל-IOC
             builder.Services.AddDbContext<SurveyDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddScoped<ICompanyRepository, CompanyRepository>();
+            builder.Services.AddScoped<ICouponRepository, CouponRepository>();
+            builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<ISurveyRepository, SurveyRepository>();
+            builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
+            builder.Services.AddScoped<IOptionRepository, OptionRepository>();
+            builder.Services.AddScoped<ISurveyAnswerRepository, SurveyAnswerRepository>();
+            builder.Services.AddScoped<IUserAnswerRepository, UserAnswerRepository>();
+
+            builder.Services.AddScoped<ICompanyService, CompanyService>();
+            builder.Services.AddScoped<ICouponService, CouponService>();
+            builder.Services.AddScoped<ICategoryService, CategoryService>();
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<ISurveyService, SurveyService>();
+            builder.Services.AddScoped<IQuestionService, QuestionService>();
+            builder.Services.AddScoped<IOptionService, OptionService>();
+            builder.Services.AddScoped<ISurveyAnswerService, SurveyAnswerService>();
+            builder.Services.AddScoped<IUserAnswerService, UserAnswerService>();
+
+            builder.Services.AddAutoMapper(typeof(MappingProfile));
+            builder.Services.AddControllers().AddJsonOptions(options =>
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
 
             var app = builder.Build();
 
