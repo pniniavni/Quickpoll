@@ -55,6 +55,7 @@ namespace Quickpoll.Api
                 new ImageService(Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "images")));
             var app = builder.Build();
             // ===== [A] pipeline: app.UseStaticFiles() =====
+            app.UseStaticFiles();
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
