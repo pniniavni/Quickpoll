@@ -50,6 +50,8 @@ namespace Quickpoll.Api
             // ===== [B] secrets / config =====
 
             // ===== [B] images DI =====
+            builder.Services.AddSingleton<IImageService>(
+                new ImageService(Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "images")));
             var app = builder.Build();
             // ===== [A] pipeline: app.UseStaticFiles() =====
             // Configure the HTTP request pipeline.
