@@ -47,9 +47,11 @@ namespace Quickpoll.Api
             builder.Services.AddAutoMapper(typeof(MappingProfile));
             builder.Services.AddControllers().AddJsonOptions(options =>
                 options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
+            // ===== [B] secrets / config =====
 
+            // ===== [B] images DI =====
             var app = builder.Build();
-
+            // ===== [A] pipeline: app.UseStaticFiles() =====
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
