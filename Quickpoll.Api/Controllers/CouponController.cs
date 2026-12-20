@@ -40,4 +40,21 @@ public class CouponController : CrudController<CouponDto, CouponPostDto>
             return BadRequest(ex.Message);
         }
     }
+    [HttpGet("{id}/with-image")]
+    public async Task<ActionResult<CouponDto>> GetByIdWithImage(int id)
+    {
+        var coupon = await _couponService.GetByIdAsync(id);
+        if (coupon is null)
+            return NotFound();
+
+        return Ok(new CouponDto
+        {
+            Id = coupon.Id,
+            Description = coupon.Description,
+            FileToDownload = coupon.FileToDownload,
+            Image = string.IsNullOrEmpty(coupon.Image)
+                ? string.Empty
+                : $"{Request.Scheme}://{Request.Host}/images/{coupon.Image}"
+        });
+    }
 }
