@@ -48,7 +48,8 @@ namespace Quickpoll.Api
             builder.Services.AddControllers().AddJsonOptions(options =>
                 options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
             // ===== [B] secrets / config =====
-
+            if (string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("DefaultConnection")))
+                throw new InvalidOperationException("Missing env var ConnectionStrings__DefaultConnection");
             // ===== [B] images DI =====
             builder.Services.AddSingleton<IImageService>(
                 new ImageService(Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "images")));
